@@ -107,13 +107,15 @@ const inputPassword = (id, label) => '<div><label for="' + id + '">' + label + '
 const petunjukPw = '<p class="redup">Minimal 8 karakter, memuat huruf dan angka.</p>';
 
 // ===== BLOK: IDENTITAS_NAVIGASI =====
+const LOGO_BAWAAN = 'img/logo-sekolah.png';
 function terapkanSekolah(s) {
   sekolah = s;
   document.querySelectorAll('[data-sekolah]').forEach(el => { el.textContent = s.nama; });
   document.querySelectorAll('[data-alamat]').forEach(el => { el.textContent = s.alamat; });
   const aman = /^data:image\/(png|jpeg|webp);base64,/.test(s.logo);
   document.querySelectorAll('[data-logo]').forEach(el => {
-    el.innerHTML = aman ? '<img alt="Logo sekolah" src="' + esc(s.logo) + '">' : '<svg class="ikon"><use href="#icon-perisai"></use></svg>';
+    // Bila admin belum mengunggah logo, pakai logo bawaan sekolah (img/logo-sekolah.png).
+    el.innerHTML = '<img alt="Logo sekolah" src="' + (aman ? esc(s.logo) : LOGO_BAWAAN) + '">';
   });
 }
 function keHalaman(nama) {
