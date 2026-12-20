@@ -210,9 +210,9 @@
     </section>
 
     <section id="menu-guru" class="menu disembunyikan">
-      <div class="kepala-halaman"><h1>Data Guru</h1><button type="button" class="tombol tombol-utama" id="btn-tambah-guru" onclick="formGuru('')">Tambah Guru</button></div>
+      <div class="kepala-halaman"><h1>Data Guru</h1><div class="baris-tombol"><button type="button" class="tombol" id="btn-ekspor-guru" onclick="eksporGuruExcel()">Download Excel</button><button type="button" class="tombol tombol-utama" id="btn-tambah-guru" onclick="formGuru('')">Tambah Guru</button></div></div>
       <div class="bilah-alat"><div><label for="cari-guru">Cari nama atau kelas</label><input id="cari-guru" class="input-teks" type="search" oninput="tampilGuru()"></div></div>
-      <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>Nama</th><th>NIP</th><th>Kelas</th><th>Username</th><th>Nomor HP</th><th>Status</th><th></th></tr></thead><tbody id="tabel-guru"></tbody></table></div>
+      <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>Nama</th><th>NIP</th><th>Kelas</th><th>Username</th><th>Password</th><th>Nomor HP</th><th>Status</th><th></th></tr></thead><tbody id="tabel-guru"></tbody></table></div>
     </section>
 
     <section id="menu-cetak" class="menu disembunyikan">

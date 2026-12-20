@@ -184,3 +184,4 @@ body>#area-cetak{display:block!important;width:175mm;font-family:'Times New Roma
 @media (max-width:480px){.grid-4{grid-template-columns:1fr}}
 @media (max-width:379px){.grid-angka{grid-template-columns:1fr}}
 .logo:has(img){background:transparent}
+.sandi{font-family:ui-monospace,Consolas,monospace;font-size:.95em;word-break:break-all}

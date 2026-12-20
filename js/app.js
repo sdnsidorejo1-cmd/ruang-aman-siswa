@@ -252,7 +252,7 @@ function keluarKeLogin(pesan) {
   kepsek = { nama: '', nip: '' }; cetak = null; lapCetak = null; urutanCetak++;
   $('l-bulan').innerHTML = ''; $('l-tahun').innerHTML = '';
   $('btn-cetak-bulanan').disabled = true; $('btn-cetak-selesai').disabled = true;
-  pengguna = null; ringkasan = null; detail = null; logoBaru = '';
+  pengguna = null; ringkasan = null; detail = null; logoBaru = ''; sandiTampil = {};
   laporan = []; guru = []; notifikasi = [];
   Object.keys(grafik).forEach(k => { grafik[k].destroy(); });
   grafik = {};
@@ -647,9 +647,9 @@ function cetakLaporan(jenis) {
 // ===== BLOK: M4_GURU =====
 async function bukaGuru() {
   if (!sudahDimuat.guru) {
-    $('tabel-guru').innerHTML = kosong(7, 'Memuat...');
+    $('tabel-guru').innerHTML = kosong(8, 'Memuat...');
     try { guru = await panggil('daftarGuru', token); sudahDimuat.guru = true; }
-    catch (e) { $('tabel-guru').innerHTML = kosong(7, 'Gagal memuat data.'); return; }
+    catch (e) { $('tabel-guru').innerHTML = kosong(8, 'Gagal memuat data.'); return; }
   }
   tampilGuru();
 }
@@ -658,13 +658,51 @@ function tampilGuru() {
   const hasil = guru.filter(g => !q || teks(g.Nama_Guru).includes(q) || teks(g.Kelas) === q);
   const t = (id, aksi, label, kelas) => '<button type="button" class="tombol tombol-kecil ' + (kelas || '') + '" data-id="' + esc(id) + '" onclick="' + aksi + '(this.dataset.id)">' + label + '</button>';
   const tombolBk = g => g.Status !== 'Aktif' ? '' : t(g.Guru_ID, 'aturBk', g.Guru_BK === 'Ya' ? 'Cabut BK' : 'Jadikan Guru BK');
-  $('tabel-guru').innerHTML = hasil.length ? hasil.map(g => '<tr>' + sel('Nama', esc(g.Nama_Guru)) + sel('NIP', esc(g.NIP || '-')) + sel('Kelas', esc(g.Kelas) + (g.Guru_BK === 'Ya' ? ' <span class="badge st-bk">Guru BK</span>' : '')) + sel('Username', esc(g.Username)) + sel('Nomor HP', esc(g.No_HP))
+  $('tabel-guru').innerHTML = hasil.length ? hasil.map(g => '<tr>' + sel('Nama', esc(g.Nama_Guru)) + sel('NIP', esc(g.NIP || '-')) + sel('Kelas', esc(g.Kelas) + (g.Guru_BK === 'Ya' ? ' <span class="badge st-bk">Guru BK</span>' : '')) + sel('Username', esc(g.Username)) + sel('Password', selSandi(g)) + sel('Nomor HP', esc(g.No_HP))
     + sel('Status', '<span class="badge ' + (g.Status === 'Aktif' ? 'st-selesai' : 'st-bahaya') + '">' + esc(g.Status) + '</span>')
     + '<td><div class="baris-tombol">' + t(g.Guru_ID, 'formGuru', 'Edit') + tombolBk(g) + t(g.Guru_ID, 'formReset', 'Reset Password') + t(g.Guru_ID, 'gantiStatus', g.Status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan') + t(g.Guru_ID, 'hapus', 'Hapus', 'tombol-bahaya') + '</div></td></tr>').join('')
-    : kosong(7, guru.length ? 'Tidak ada guru yang cocok.' : 'Belum ada data guru.');
+    : kosong(8, guru.length ? 'Tidak ada guru yang cocok.' : 'Belum ada data guru.');
 }
 const cariGuru = id => guru.find(g => g.Guru_ID === id);
+// Password hanya diminta dari server saat Admin menekan Lihat, dan hilang dari layar saat data dimuat ulang.
+let sandiTampil = {};
+function selSandi(g) {
+  const d = sandiTampil[g.Guru_ID];
+  const tombol = (aksi, label) => ' <button type="button" class="tombol tombol-kecil" data-id="' + esc(g.Guru_ID) + '" onclick="' + aksi + '(this.dataset.id)">' + label + '</button>';
+  if (!d) return '<span class="sandi">••••••••</span>' + tombol('lihatSandi', 'Lihat');
+  return (d.Password ? '<code class="sandi">' + esc(d.Password) + '</code>' : '<span class="redup">' + esc(d.Ket) + '</span>') + tombol('sembunyiSandi', 'Sembunyikan');
+}
+async function lihatSandi(id) {
+  try { sandiTampil[id] = await panggil('sandiGuru', token, id); tampilGuru(); } catch (e) { /* pesan sudah tampil */ }
+}
+function sembunyiSandi(id) { delete sandiTampil[id]; tampilGuru(); }
+function muatSheetJs() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = resolve;
+    s.onerror = () => { s.remove(); reject(new Error('gagal')); };
+    document.head.appendChild(s);
+  });
+}
+function eksporGuruExcel() {
+  konfirmasi('Download Data Guru', 'File Excel ini memuat username dan password guru. Simpan di tempat aman dan jangan dibagikan ke pihak lain.', 'Ya, Download', async () => {
+    try {
+      const [data] = await Promise.all([panggil('eksporGuru', token), muatSheetJs()]);
+      const baris = [['No', 'Nama Guru', 'NIP', 'Kelas', 'Guru BK', 'Username', 'Password', 'Nomor HP', 'Status']]
+        .concat(data.map((g, i) => [String(i + 1), g.Nama_Guru, String(g.NIP || ''), g.Kelas, g.Guru_BK === 'Ya' ? 'Ya' : '', g.Username, g.Password || '(' + g.Ket + ')', String(g.No_HP || ''), g.Status].map(String)));
+      const ws = XLSX.utils.aoa_to_sheet(baris);
+      ws['!cols'] = [6, 30, 22, 8, 9, 20, 24, 16, 10].map(w => ({ wch: w }));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Data Guru');
+      XLSX.writeFile(wb, 'Data_Guru_Ruang_Aman_Siswa_' + hariIni + '.xlsx');
+      tutupModal(); tampilkanToast('File Excel diunduh.');
+    } catch (e) { tutupModal(); tampilkanToast('Gagal membuat file Excel. Periksa koneksi internet.', 'error'); }
+  });
+}
 async function guruBerubah() {
+  sandiTampil = {};
   guru = await panggil('daftarGuru', token);
   tampilGuru();
   sudahDimuat.laporan = false;

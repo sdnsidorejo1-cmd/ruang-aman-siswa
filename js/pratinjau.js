@@ -157,6 +157,8 @@ function serverPratinjau(nama, a) {
         kasus: masuk.map(ringkas), kasusLama: DB.p.filter(p => p.Tanggal_Laporan.slice(0, per.length) < per && (!['Selesai', 'Dirujuk'].includes(p.Status) || selesaiPada(p).startsWith(per))).map(ringkas),
         selesai: DB.p.filter(p => selesaiPada(p) && selesaiPada(p).startsWith(per)).map(ringkas) });
     }
+    case 'sandiGuru': { const g = DB.g.find(x => x.Guru_ID === a[1]); return ok(Object.assign({}, g, { Password: (DB.sandi || {})[g.Guru_ID] || '', Ket: 'Belum tersedia. Reset password untuk menampilkan.' })); }
+    case 'eksporGuru': return ok(DB.g.map(g => Object.assign({}, g, { Password: (DB.sandi || {})[g.Guru_ID] || '', Ket: 'Belum tersedia. Reset password untuk menampilkan.' })));
     case 'daftarGuru': return ok(DB.g);
     case 'simpanGuru': {
       const f = a[1], lama = DB.g.find(g => g.Guru_ID === f.id);
@@ -168,7 +170,7 @@ function serverPratinjau(nama, a) {
       if (!lama) DB.g.push(g);
       return ok(g);
     }
-    case 'resetPasswordPengguna': return lemah(a[2]) ? gagal('Password minimal 8 karakter, memuat huruf dan angka.') : ok(true);
+    case 'resetPasswordPengguna': if (lemah(a[2])) return gagal('Password minimal 8 karakter, memuat huruf dan angka.'); (DB.sandi = DB.sandi || {})[a[1]] = a[2]; return ok(true);
     case 'ubahStatusPengguna': {
       const g = DB.g.find(x => x.Guru_ID === a[1]);
       if (a[2] === 'Aktif' && DB.g.some(x => x !== g && x.Kelas === g.Kelas && x.Status === 'Aktif')) return gagal('Kelas ini sudah memiliki guru aktif lain.');
