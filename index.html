@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Aman Siswa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="icon-perisai" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+<symbol id="icon-hati" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.500A4.300 4.300 0 0112 7a4.300 4.300 0 018 2.500C20 15 12 20 12 20z"/></symbol>
+<symbol id="icon-bintang" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6-5.400-3-5.400 3 1.100-6L3.200 9.400l6.100-.8z"/></symbol>
+<symbol id="icon-digital" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="icon-rumah" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="icon-grafik" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 17v-5M12 17V8M16 17v-8"/></symbol>
+<symbol id="icon-berkas" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="icon-orang" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="icon-atur" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="icon-kunci" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+<symbol id="icon-lain" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+<symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.200A10 10 0 0122 12a17 17 0 01-3 3.800M6 6.500C3.500 8.500 2 12 2 12s4 7 10 7a10 10 0 004-.9"/></symbol>
+</svg>
+
+<div id="bar-pratinjau" class="bar-pratinjau disembunyikan">Mode Pratinjau: data hanya sementara dan WhatsApp tidak dikirim. Untuk login, isi username dan kata sandi apa saja.</div>
+
+<!-- ===== BLOK: PUBLIK ===== -->
+<div id="halaman-publik">
+  <header class="kepala-publik">
+    <button type="button" class="merek" onclick="keHalaman('beranda')"><span class="logo" data-logo></span><span data-sekolah>UPT SD NEGERI SIDOREJO 1 TUBAN</span></button>
+    <div class="baris-tombol">
+      <button type="button" class="tombol tombol-kecil" id="btn-masuk-guru" onclick="bukaLogin('Guru')">Masuk Guru</button>
+      <button type="button" class="tombol tombol-kecil" id="btn-masuk-admin" onclick="bukaLogin('Admin')">Masuk Admin</button>
+    </div>
+  </header>
+  <main class="wadah-publik">
+
+    <section id="pub-beranda" class="pub">
+      <div class="hero">
+        <div class="logo logo-besar" data-logo></div>
+        <h2 class="nama-sekolah" data-sekolah>UPT SD NEGERI SIDOREJO 1 TUBAN</h2>
+        <h1>RUANG AMAN SISWA</h1>
+        <p class="tagline">"Berani Bercerita, Aman dan Nyaman Bersama"</p>
+        <p>Tempat siswa dan orang tua/wali bercerita, melapor, dan meminta pendampingan. Tujuannya agar sekolah menjadi aman, nyaman, ramah untuk semua, dan bebas dari kekerasan.</p>
+        <div class="baris-tombol">
+          <button type="button" class="tombol tombol-utama" id="btn-buat" onclick="bukaForm('')">Buat Pengaduan</button>
+          <button type="button" class="tombol tombol-aksen" id="btn-konsultasi" onclick="bukaForm('H. Konsultasi dan Permintaan Pendampingan')">Konsultasi dan Pendampingan</button>
+          <button type="button" class="tombol" id="btn-cek" onclick="keHalaman('cek')">Cek Status Pengaduan</button>
+        </div>
+      </div>
+      <div class="peringatan peringatan-merah"><b>Sedang dalam bahaya?</b> Segera minta bantuan guru atau orang dewasa yang kamu percaya. Jangan menunggu balasan dari website ini.</div>
+      <h2>Empat Aspek Budaya Sekolah Aman dan Nyaman</h2>
+      <div class="grid-4">
+        <div class="kartu"><svg class="ikon"><use href="#icon-bintang"></use></svg><h3>Pemenuhan Kebutuhan Spiritual</h3><p class="redup">Setiap siswa dihargai saat beribadah dan menjalankan keyakinannya.</p></div>
+        <div class="kartu"><svg class="ikon"><use href="#icon-perisai"></use></svg><h3>Perlindungan Fisik</h3><p class="redup">Tubuh dan barang siswa terjaga dari kekerasan dan bahaya.</p></div>
+        <div class="kartu"><svg class="ikon"><use href="#icon-hati"></use></svg><h3>Kesejahteraan Psikologis dan Keamanan Sosiokultural</h3><p class="redup">Siswa merasa tenang, diterima, dan tidak dibeda-bedakan.</p></div>
+        <div class="kartu"><svg class="ikon"><use href="#icon-digital"></use></svg><h3>Keadaban dan Keamanan Digital</h3><p class="redup">Sopan dan aman saat memakai ponsel serta internet.</p></div>
+      </div>
+      <div class="kartu">
+        <h2>Alur Pelaporan</h2>
+        <ol class="alur">
+          <li>Isi formulir dengan jujur sesuai yang kamu tahu.</li>
+          <li>Simpan nomor tiket yang muncul setelah laporan terkirim.</li>
+          <li>Guru kelas memeriksa dan menangani laporan.</li>
+          <li>Guru BK memeriksa hasil penanganan, lalu menyatakan selesai atau melanjutkan prosesnya.</li>
+          <li>Sekolah menindaklanjuti, atau merujuk kepada Pokja/pihak berwenang.</li>
+          <li>Pantau perkembangan melalui menu Cek Status Pengaduan.</li>
+        </ol>
+      </div>
+      <p class="redup">Mengacu pada Permendikdasmen Nomor 6 Tahun 2026 tentang Budaya Sekolah Aman dan Nyaman. Delapan kategori pengaduan di website ini adalah pengelompokan operasional, bukan klasifikasi resmi dalam peraturan.</p>
+      <p class="redup" data-alamat></p>
+    </section>
+
+    <section id="pub-form" class="pub disembunyikan">
+      <h1>Formulir Pengaduan dan Konsultasi</h1>
+      <div class="peringatan">Ceritakan dengan tenang. Jika sedang dalam bahaya, segera temui guru atau orang dewasa tepercaya.</div>
+      <form id="form-pengaduan" onsubmit="kirimPengaduan(event)" autocomplete="off">
+        <div class="kartu"><h2>A. Identitas Pelapor</h2>
+          <div class="grid-form">
+            <div><label for="f-jenis">Saya adalah</label><select id="f-jenis" name="jenisPelapor" class="input-teks" required></select></div>
+            <div><label for="f-namaPelapor">Nama Pelapor</label><input id="f-namaPelapor" name="namaPelapor" class="input-teks" maxlength="80" required></div>
+            <div><label for="f-hubungan">Hubungan dengan Siswa</label><select id="f-hubungan" name="hubungan" class="input-teks" required></select></div>
+            <div><label for="f-namaSiswa">Nama Siswa yang Mengalami Kejadian</label><input id="f-namaSiswa" name="namaSiswa" class="input-teks" maxlength="80" required></div>
+            <div><label for="f-kelas">Kelas</label><select id="f-kelas" name="kelas" class="input-teks" required></select></div>
+            <div><label for="f-noHp">Nomor HP/WhatsApp</label><input id="f-noHp" name="noHp" type="tel" class="input-teks" maxlength="18" required></div>
+            <fieldset class="lebar-penuh"><legend class="label">Kerahasiaan Identitas</legend><div class="pilihan" data-radio="kerahasiaan" data-isi="Dirahasiakan:Identitas dirahasiakan|Dapat Diketahui Petugas:Identitas dapat diketahui petugas"></div><p class="redup">Dirahasiakan bukan berarti tanpa nama. Petugas berwenang tetap dapat mengakses data bila diperlukan untuk penanganan.</p></fieldset>
+          </div>
+        </div>
+        <div class="kartu"><h2>B. Jenis dan Informasi Kejadian</h2>
+          <div class="grid-form">
+            <div class="lebar-penuh"><label for="f-kategori">Jenis Pengaduan</label><select id="f-kategori" name="kategori" class="input-teks" required onchange="isiBentuk()"></select></div>
+            <div class="lebar-penuh"><label for="f-bentuk">Bentuk Kejadian</label><select id="f-bentuk" name="bentuk" class="input-teks" required></select></div>
+            <div><label for="f-tanggal">Tanggal Kejadian</label><input id="f-tanggal" name="tanggal" type="date" class="input-teks" required></div>
+            <div><label for="f-waktu">Perkiraan Waktu (boleh dikosongkan)</label><input id="f-waktu" name="waktu" type="time" class="input-teks"></div>
+            <div><label for="f-lokasi">Lokasi Kejadian</label><select id="f-lokasi" name="lokasi" class="input-teks" required></select></div>
+            <div><label for="f-tempat">Tempat Kejadian</label><select id="f-tempat" name="tempat" class="input-teks" required></select></div>
+            <div><label for="f-modePihak">Pihak yang Diduga Terlibat</label><select id="f-modePihak" name="modePihak" class="input-teks" onchange="aturPihak()"></select></div>
+            <div id="wadah-pihak" class="disembunyikan"><label for="f-pihak">Nama atau keterangan (boleh dikosongkan)</label><input id="f-pihak" name="pihak" class="input-teks" maxlength="200"></div>
+            <label class="centang lebar-penuh"><input type="checkbox" name="kepsek" id="f-kepsek"><span>Pihak yang diduga terlibat adalah Kepala Sekolah (laporan diarahkan ke Pokja BSAN).</span></label>
+            <fieldset class="lebar-penuh"><legend class="label">Apakah kejadian berulang?</legend><div class="pilihan" data-radio="berulang" data-isi="Ya|Tidak|Tidak Tahu"></div></fieldset>
+            <div class="lebar-penuh"><label for="f-cerita">Cerita Kejadian</label><textarea id="f-cerita" name="cerita" class="input-teks" maxlength="3000" required></textarea></div>
+            <div class="lebar-penuh"><label for="f-bukti">Bukti Pendukung (tidak wajib, maksimal 3 MB)</label><input id="f-bukti" type="file" class="input-teks" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx"><p class="redup">Unggah hanya jika aman. Jangan mengunggah foto atau video yang memperlihatkan bagian tubuh pribadi.</p></div>
+          </div>
+        </div>
+        <div class="kartu"><h2>C. Kondisi dan Kebutuhan Bantuan</h2>
+          <div class="grid-form">
+            <fieldset><legend class="label">Apakah siswa saat ini merasa aman?</legend><div class="pilihan" data-radio="aman" data-isi="Ya|Tidak|Tidak Tahu"></div></fieldset>
+            <fieldset><legend class="label">Apakah siswa membutuhkan pendampingan?</legend><div class="pilihan" data-radio="pendampingan" data-isi="Ya|Tidak"></div></fieldset>
+            <fieldset><legend class="label">Apakah siswa membutuhkan bantuan segera?</legend><div class="pilihan" data-radio="segera" data-isi="Ya|Tidak"></div></fieldset>
+            <fieldset><legend class="label">Apakah orang tua/wali sudah mengetahui?</legend><div class="pilihan" data-radio="ortu" data-isi="Ya|Tidak|Tidak Berlaku"></div></fieldset>
+          </div>
+        </div>
+        <div class="kartu"><h2>D. Pernyataan Pelapor</h2>
+          <label class="centang"><input type="checkbox" name="setuju" id="f-setuju" required><span>Saya menyampaikan informasi ini dengan itikad baik agar pihak sekolah dapat mengetahui, memeriksa, dan menindaklanjuti permasalahan sesuai ketentuan yang berlaku.</span></label>
+          <div class="jebakan" aria-hidden="true"><input name="situs" tabindex="-1"></div>
+          <div class="baris-tombol" style="margin-top:16px"><button type="submit" class="tombol tombol-utama" id="btn-kirim">Kirim Pengaduan</button><button type="button" class="tombol" onclick="keHalaman('beranda')">Kembali</button></div>
+        </div>
+      </form>
+    </section>
+
+    <section id="pub-sukses" class="pub disembunyikan">
+      <div class="kartu kotak-sempit" style="text-align:center">
+        <h1>Laporan Terkirim</h1>
+        <p>Terima kasih sudah berani bercerita. Catat atau foto nomor tiket ini.</p>
+        <div class="tiket" id="hasil-tiket" data-kosong></div>
+        <div id="hasil-segera" class="peringatan peringatan-merah disembunyikan">Kamu menandai butuh bantuan segera. Temui guru atau orang dewasa tepercaya sekarang juga.</div>
+        <div class="baris-tombol" style="justify-content:center"><button type="button" class="tombol tombol-utama" id="btn-salin" onclick="salinTiket()">Salin Nomor Tiket</button><button type="button" class="tombol" onclick="cekTiketBaru()">Cek Status</button><button type="button" class="tombol" onclick="keHalaman('beranda')">Selesai</button></div>
+      </div>
+    </section>
+
+    <section id="pub-cek" class="pub disembunyikan">
+      <div class="kotak-sempit">
+        <h1>Cek Status Pengaduan</h1>
+        <form class="kartu" onsubmit="cariStatus(event)">
+          <label for="input-tiket">Nomor Tiket</label>
+          <input id="input-tiket" class="input-teks" maxlength="30" placeholder="RAS-......-........" required>
+          <div class="baris-tombol" style="margin-top:12px"><button type="submit" class="tombol tombol-utama" id="btn-cari">Cari Status</button></div>
+        </form>
+        <div id="hasil-status"></div>
+        <div class="kartu"><h3>Arti Status</h3><p class="redup"><b>Diterima:</b> laporan telah masuk.<br><b>Verifikasi:</b> sedang diidentifikasi dan diklasifikasikan.<br><b>Dalam Penanganan:</b> sekolah sedang menindaklanjuti.<br><b>Validasi BK:</b> hasil penanganan guru kelas sedang diperiksa Guru BK.<br><b>Penanganan BK:</b> Guru BK melakukan proses lanjutan.<br><b>Selesai:</b> tindak lanjut sekolah telah dilaksanakan. Kondisi siswa tetap dipantau.<br><b>Dirujuk:</b> diteruskan kepada Pokja atau pihak berwenang.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== BLOK: LOGIN ===== -->
+    <section id="pub-login" class="pub disembunyikan">
+      <form class="kartu kotak-sempit" onsubmit="masuk(event)">
+        <div class="logo logo-besar" data-logo></div>
+        <h2 id="judul-login" style="text-align:center">Masuk</h2>
+        <p class="redup" style="text-align:center" data-sekolah></p>
+        <label for="input-username">Username</label>
+        <input id="input-username" class="input-teks" maxlength="50" required autocomplete="username">
+        <label for="input-password" style="margin-top:12px">Password</label>
+        <div class="wadah-input-password">
+          <input type="password" id="input-password" class="input-teks" maxlength="100" required autocomplete="current-password">
+          <button type="button" class="btn-intip-password" onclick="togglePassword('input-password', this)" title="Lihat password" aria-label="Lihat password"><svg class="ikon"><use href="#icon-eye"></use></svg></button>
+        </div>
+        <div class="baris-tombol" style="margin-top:16px"><button type="submit" class="tombol tombol-utama" id="btn-login">Masuk</button><button type="button" class="tombol" onclick="keHalaman('beranda')">Kembali</button></div>
+      </form>
+    </section>
+  </main>
+  <footer class="kaki-halaman">Pembuat Web<b>AHMAD SHOLEH, S.Pd.</b></footer>
+</div>
+
+<!-- ===== BLOK: LAYOUT ===== -->
+<div id="halaman-utama" class="disembunyikan">
+  <header class="bilah-atas-hp">
+    <span class="merek"><span class="logo" data-logo></span><span data-pengguna data-kosongkan></span></span>
+    <span class="baris-tombol" style="flex-wrap:nowrap"><button type="button" class="tombol" onclick="modalPassword()">Ganti Password</button><button type="button" class="tombol tombol-bahaya" onclick="keluarAkun()">Keluar</button></span>
+  </header>
+  <aside class="sidebar">
+    <div class="merek"><span class="logo" data-logo></span><span data-sekolah></span></div>
+    <p class="redup" data-pengguna data-kosongkan></p>
+    <nav id="menu-samping" style="display:grid;gap:4px" data-kosongkan></nav>
+    <div class="sidebar-bawah"><button type="button" class="tombol" onclick="modalPassword()">Ganti Password</button><button type="button" class="tombol tombol-bahaya" onclick="keluarAkun()">Keluar</button></div>
+  </aside>
+  <main class="area-konten">
+    <section id="menu-dashboard" class="menu disembunyikan">
+      <div class="kepala-halaman"><h1>Dashboard</h1><button type="button" class="tombol" onclick="muatUlang(this)">Muat Ulang</button></div>
+      <div id="peringatan-segera" data-kosongkan></div>
+      <div class="grid-angka" id="kartu-angka" data-kosongkan></div>
+      <div class="kartu disembunyikan" id="kartu-notifikasi"><h2>Status Notifikasi WhatsApp Terbaru</h2><div class="pembungkus-tabel"><table class="tabel"><thead><tr><th>Tiket</th><th>Waktu</th><th>Guru</th><th>Status</th><th>Keterangan</th></tr></thead><tbody id="tabel-notifikasi"></tbody></table></div></div>
+    </section>
+
+    <section id="menu-grafik" class="menu disembunyikan">
+      <div class="kepala-halaman"><h1>Grafik Kasus</h1><button type="button" class="tombol" onclick="muatGrafik()">Muat Ulang</button></div>
+      <div class="bilah-alat"><div><label for="g-tahun">Tahun</label><select id="g-tahun" class="input-teks" onchange="muatGrafik()"></select></div><div><label for="g-bulan">Bulan</label><select id="g-bulan" class="input-teks" onchange="muatGrafik()"></select></div></div>
+      <p id="rekap-grafik" data-kosongkan></p>
+      <div class="grid-grafik">
+        <div class="kartu"><h3>Laporan per Bulan</h3><div class="kotak-grafik"><canvas id="c-bulan"></canvas></div></div>
+        <div class="kartu"><h3>Berdasarkan Status</h3><div class="kotak-grafik"><canvas id="c-status"></canvas></div></div>
+      </div>
+      <div class="kartu"><h3>Berdasarkan Kategori</h3><div class="kotak-grafik"><canvas id="c-kategori"></canvas></div></div>
+      <div class="kartu"><h3>Rekap Angka</h3><div class="pembungkus-tabel"><table class="tabel"><thead><tr><th>Kelompok</th><th>Nama</th><th>Jumlah</th></tr></thead><tbody id="tabel-rekap"></tbody></table></div></div>
+    </section>
+
+    <section id="menu-laporan" class="menu disembunyikan">
+      <div class="kepala-halaman"><h1 id="judul-laporan">Pengaduan</h1><button type="button" class="tombol" onclick="muatUlang(this)">Muat Ulang</button></div>
+      <div class="bilah-alat">
+        <div><label for="s-cari">Cari tiket atau nama siswa</label><input id="s-cari" class="input-teks" type="search" oninput="saringTunda()"></div>
+        <div><label for="s-dari">Dari tanggal</label><input id="s-dari" class="input-teks" type="date" onchange="tampilLaporan()"></div>
+        <div><label for="s-sampai">Sampai tanggal</label><input id="s-sampai" class="input-teks" type="date" onchange="tampilLaporan()"></div>
+        <div id="wadah-s-kelas"><label for="s-kelas">Kelas</label><select id="s-kelas" class="input-teks" onchange="tampilLaporan()"></select></div>
+        <div><label for="s-kategori">Kategori</label><select id="s-kategori" class="input-teks" onchange="tampilLaporan()"></select></div>
+        <div><label for="s-status">Status</label><select id="s-status" class="input-teks" onchange="tampilLaporan()"></select></div>
+      </div>
+      <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>Tiket</th><th>Masuk</th><th>Siswa</th><th>Kategori</th><th>Status</th><th>Penanggung Jawab</th><th></th></tr></thead><tbody id="tabel-laporan"></tbody></table></div>
+    </section>
+
+    <section id="menu-guru" class="menu disembunyikan">
+      <div class="kepala-halaman"><h1>Data Guru</h1><button type="button" class="tombol tombol-utama" id="btn-tambah-guru" onclick="formGuru('')">Tambah Guru</button></div>
+      <div class="bilah-alat"><div><label for="cari-guru">Cari nama atau kelas</label><input id="cari-guru" class="input-teks" type="search" oninput="tampilGuru()"></div></div>
+      <div class="kartu pembungkus-tabel"><table class="tabel"><thead><tr><th>Nama</th><th>NIP</th><th>Kelas</th><th>Username</th><th>Nomor HP</th><th>Status</th><th></th></tr></thead><tbody id="tabel-guru"></tbody></table></div>
+    </section>
+
+    <section id="menu-cetak" class="menu disembunyikan">
+      <div class="kepala-halaman"><h1>Laporan Cetak</h1><button type="button" class="tombol" onclick="muatCetak()">Muat Ulang</button></div>
+      <div class="kartu">
+        <div class="grid-form">
+          <div><label for="l-bulan">Bulan</label><select id="l-bulan" class="input-teks" onchange="muatCetak()"></select></div>
+          <div><label for="l-tahun">Tahun</label><select id="l-tahun" class="input-teks" onchange="muatCetak()"></select></div>
+          <div><label for="l-tempat">Tempat</label><input id="l-tempat" class="input-teks" maxlength="50"></div>
+          <div><label for="l-tanggal">Tanggal Surat</label><input id="l-tanggal" type="date" class="input-teks"></div>
+        </div>
+        <div class="baris-tombol">
+          <button type="button" class="tombol tombol-utama" id="btn-cetak-bulanan" onclick="cetakLaporan('bulanan')" disabled>Cetak Laporan Bulanan (PDF)</button>
+          <button type="button" class="tombol" id="btn-cetak-selesai" onclick="cetakLaporan('selesai')" disabled>Cetak Rekap Aduan Selesai (PDF)</button>
+        </div>
+        <p class="redup" style="margin-top:10px">Pilih "Semua bulan" untuk mencetak rekap aduan selesai selama satu tahun. Pada jendela cetak, pilih Simpan sebagai PDF, kertas A4.</p>
+      </div>
+      <p id="l-ringkas" data-kosongkan></p>
+      <div class="kartu pembungkus-tabel"><h2>Aduan yang Diselesaikan pada Periode Ini</h2><table class="tabel"><thead><tr><th>Tiket</th><th>Selesai</th><th>Kelas</th><th>Kategori</th><th>Diselesaikan Oleh</th><th></th></tr></thead><tbody id="tabel-selesai"></tbody></table></div>
+    </section>
+
+    <section id="menu-sekolah" class="menu disembunyikan">
+      <h1>Pengaturan Sekolah</h1>
+      <form class="kartu" onsubmit="simpanSekolah(event)">
+        <div class="logo preview-logo" id="preview-logo" data-logo></div>
+        <label for="p-logo">Unggah atau ganti logo (PNG, JPG, WEBP)</label><input id="p-logo" type="file" class="input-teks" accept="image/png,image/jpeg,image/webp" onchange="pilihLogo(this)">
+        <label for="p-nama" style="margin-top:12px">Nama Sekolah</label><input id="p-nama" class="input-teks" maxlength="120" required>
+        <label for="p-alamat" style="margin-top:12px">Alamat Sekolah</label><input id="p-alamat" class="input-teks" maxlength="200">
+        <h2 style="margin-top:20px">Data Kepala Sekolah</h2><p class="redup">Dipakai untuk tanda tangan pada hasil cetak pengaduan.</p>
+        <label for="p-kepsek">Nama Kepala Sekolah (beserta gelar)</label><input id="p-kepsek" class="input-teks" maxlength="80">
+        <label for="p-nipkepsek" style="margin-top:12px">NIP Kepala Sekolah</label><input id="p-nipkepsek" class="input-teks" maxlength="25" inputmode="numeric">
+        <div class="baris-tombol" style="margin-top:16px"><button type="submit" class="tombol tombol-utama" id="btn-simpan-sekolah">Simpan Perubahan</button></div>
+      </form>
+    </section>
+
+    <section id="menu-akun" class="menu disembunyikan">
+      <h1>Pengaturan Akun</h1>
+      <div class="kartu"><dl class="info" id="info-akun" data-kosongkan></dl></div>
+      <form class="kartu" id="form-akun" onsubmit="simpanAkun(event)"></form>
+    </section>
+  </main>
+  <div class="lembar" id="lembar-menu" data-kosongkan></div>
+  <nav class="tab-bar" id="tab-bar" data-kosongkan></nav>
+</div>
+
+<div id="latar-modal" class="latar-modal disembunyikan">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+    <div class="modal-kepala"><h2 id="modal-judul"></h2><button type="button" class="tombol tombol-kecil" onclick="tutupModal()">Tutup</button></div>
+    <div class="modal-isi" id="modal-isi"></div>
+  </div>
+</div>
+<div id="toast" class="disembunyikan" role="status"></div>
+<div id="area-cetak" data-kosongkan></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pratinjau.js"></script>
+<script src="js/mulai.js"></script>
+</body>
+</html>
